@@ -1,0 +1,308 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: #020510;
+  color: #e2e8f0;
+  font-family: "Courier New", Courier, monospace;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  cursor: pointer;
+}
+
+#scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(224, 242, 254, 0.82);
+  background: rgba(5, 11, 29, 0.72);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: floatCue 2.4s ease-in-out infinite;
+  transition: opacity 0.35s ease;
+}
+
+@keyframes floatCue {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+#replay-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  background: rgba(5, 11, 29, 0.76);
+  color: rgba(186, 230, 253, 0.85);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  padding: 6px 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+#replay-btn:hover {
+  color: #ffffff;
+  border-color: rgba(253, 224, 71, 0.65);
+  background: rgba(11, 24, 56, 0.92);
+}
+
+#scroll-content {
+  position: relative;
+  z-index: 2;
+  margin-top: 100vh;
+}
+
+/* Balanced sticky scroll travel with zero compositor blur lag */
+.sticky-chapter {
+  position: relative;
+  height: 175vh;
+}
+
+.sticky-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 36px 5.5vw;
+  background: radial-gradient(
+    circle at 65% 48%,
+    rgba(8, 18, 44, 0.52) 0%,
+    rgba(3, 8, 22, 0.76) 65%,
+    rgba(2, 5, 16, 0.88) 100%
+  );
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.chapter-left {
+  flex: 0 1 470px;
+  z-index: 2;
+}
+
+.chapter-visual {
+  flex: 1 1 420px;
+  height: 78vh;
+  position: relative;
+  z-index: 1;
+}
+
+.chapter-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chapter-kicker {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #7dd3fc;
+  margin-bottom: 10px;
+}
+
+.sticky-frame h2,
+.finale-card h2 {
+  font-size: clamp(22px, 3.2vw, 34px);
+  color: #fef08a;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.25);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.chapter-copy {
+  font-size: clamp(13px, 1.35vw, 15px);
+  line-height: 1.8;
+  color: #e2e8f0;
+  min-height: 92px;
+}
+
+.chapter-copy.second-para {
+  margin-top: 12px;
+  color: #cbd5e1;
+  min-height: 72px;
+}
+
+/* Chapter 2: Wide text at top, huge full-width Santa runway below */
+.sticky-frame.santa-layout {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 36px 5vw 22px;
+  gap: 8px;
+}
+
+.chapter-left.compact-top {
+  flex: 0 0 auto;
+  max-width: 780px;
+}
+
+.chapter-left.compact-top .chapter-copy {
+  min-height: 62px;
+}
+
+.chapter-left.compact-top .chapter-copy.second-para {
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+.santa-visual-stage {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 50vh;
+  position: relative;
+}
+
+/* Chapter 4: Full-screen finale with no blank gap below */
+.finale-chapter {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(10, 22, 52, 0.62) 0%,
+    rgba(3, 8, 22, 0.84) 70%,
+    rgba(2, 5, 16, 0.94) 100%
+  );
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.finale-card {
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 30px;
+  background: rgba(5, 12, 30, 0.74);
+  border: 1px dashed rgba(125, 211, 252, 0.32);
+  border-radius: 10px;
+}
+
+.center-copy {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.finale-sub {
+  font-size: 15px;
+  color: #bae6fd;
+  margin-bottom: 12px;
+}
+
+.finale-signoff {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #fde047;
+}
+
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.share-bar input {
+  background: rgba(2, 6, 23, 0.84);
+  border: 1px dashed rgba(147, 197, 253, 0.35);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+}
+
+.share-bar input:focus {
+  outline: none;
+  border-color: #fde047;
+}
+
+.share-bar button {
+  background: rgba(11, 24, 56, 0.88);
+  color: #fef08a;
+  border: 1px dashed rgba(253, 224, 71, 0.5);
+  border-radius: 4px;
+  padding: 8px 13px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.share-bar button:hover {
+  background: rgba(24, 48, 102, 0.96);
+}
+
+.copy-status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #86efac;
+  min-height: 16px;
+}
+
+@media (max-width: 768px) {
+  .sticky-frame {
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 18px;
+    gap: 12px;
+  }
+
+  .chapter-left {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .chapter-copy {
+    min-height: 70px;
+  }
+
+  .chapter-copy.second-para {
+    min-height: 54px;
+  }
+
+  .chapter-visual {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 42vh;
+  }
+
+  .santa-visual-stage {
+    min-height: 40vh;
+  }
+}

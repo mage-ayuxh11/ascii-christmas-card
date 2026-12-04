@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — ASCII Holiday Card</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="scroll-cue" aria-hidden="true">
+    <span>↓ scroll to open card</span>
+  </div>
+
+  <button id="replay-btn" type="button" aria-label="Replay animation">[ ↻ replay ]</button>
+
+  <main id="scroll-content">
+    <!-- CHAPTER 1: CHRISTMAS HISTORY & WHY WE CELEBRATE -->
+    <section class="sticky-chapter" id="step-christmas">
+      <div class="sticky-frame">
+        <div class="chapter-left type-group">
+          <p class="chapter-kicker">// 01 • WHAT IS CHRISTMAS &amp; ITS HISTORY</p>
+          <h2>Light, Renewal &amp; Togetherness</h2>
+          <p
+            class="chapter-copy auto-type"
+            data-text="Long before modern holidays, people gathered during the darkest, coldest week of winter to light fires, hang greenery, and celebrate the slow return of sunlight. Over centuries, Christian traditions and midwinter customs blended into Christmas—a festival built around hope, peace, and new beginnings."
+          ></p>
+          <p
+            class="chapter-copy auto-type second-para"
+            data-text="Today, whether you celebrate it for faith, family, or the simple magic of winter nights, Christmas is a pause from the rush of the year—a reminder to slow down, forgive easily, and share warmth with the people around you."
+          ></p>
+        </div>
+
+        <div class="chapter-visual">
+          <canvas id="ch1-canvas" class="chapter-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: WHO SANTA IS & WHY WE GIVE GIFTS (GIANT SLEIGH) -->
+    <section class="sticky-chapter" id="step-santa">
+      <div class="sticky-frame santa-layout">
+        <div class="chapter-left compact-top type-group">
+          <p class="chapter-kicker">// 02 • WHO IS SANTA &amp; WHY WE GIVE GIFTS</p>
+          <h2>Quiet Kindness Across the Winter Sky</h2>
+          <p
+            class="chapter-copy auto-type"
+            data-text="The story of Santa began with Saint Nicholas, a 4th-century bishop remembered for secretly leaving coins and food for struggling families without asking for credit. Through folklore, Dutch Sinterklaas traditions, and winter tales, he grew into the joyful figure riding a reindeer sleigh across the night sky."
+          ></p>
+          <p
+            class="chapter-copy auto-type second-para"
+            data-text="That is why gifts sit at the heart of Christmas—not because of how much they cost, but because giving without expecting anything back turns an ordinary winter night into a lasting memory."
+          ></p>
+        </div>
+
+        <div class="santa-visual-stage">
+          <canvas id="ch2-canvas" class="chapter-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: WHY WE DECORATE TREES & HANG LIGHTS -->
+    <section class="sticky-chapter" id="step-tree">
+      <div class="sticky-frame">
+        <div class="chapter-left type-group">
+          <p class="chapter-kicker">// 03 • WHY WE DECORATE TREES &amp; LIGHTS</p>
+          <h2>Evergreen Hope Under Deep Snow</h2>
+          <p
+            class="chapter-copy auto-type"
+            data-text="When snow blankets the hills and most trees lose their leaves, evergreens stay vibrant and alive. Centuries ago in Northern Europe, families began bringing pine boughs indoors as a promise that spring would return, decorating them with candles, stars, and handmade ornaments."
+          ></p>
+          <p
+            class="chapter-copy auto-type second-para"
+            data-text="Every twinkling light, golden garland, and star at the top carries that same quiet wish: bringing brightness indoors during the longest nights and gathering everyone around something glowing and alive."
+          ></p>
+        </div>
+
+        <div class="chapter-visual">
+          <canvas id="ch3-canvas" class="chapter-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: THANK YOU TO FAMILY, FRIENDS & STRANGERS + MERRY CHRISTMAS -->
+    <section class="finale-chapter" id="step-finale">
+      <div class="finale-card type-group">
+        <p class="chapter-kicker">// 04 • THANK YOU &amp; MERRY CHRISTMAS</p>
+        <h2>For Family, Friends &amp; Every Stranger Here</h2>
+        <p id="finale-to" class="finale-sub"></p>
+        <p
+          class="chapter-copy auto-type center-copy"
+          data-text="Thank you to my family for always being my shelter and strength, to my friends for every laugh, honest talk, and late-night idea, and even to any stranger who clicked this link for pausing a moment to watch a winter night come alive in code."
+        ></p>
+        <p
+          class="chapter-copy auto-type center-copy second-para"
+          data-text="Wherever you are right now, I hope your days stay bright, your nights feel as warm as the cabin windows above, and the coming year brings good health, peace, and everything you are working toward. Merry Christmas."
+        ></p>
+        <p id="finale-from" class="finale-signoff">— With warm holiday wishes</p>
+
+        <div class="share-bar">
+          <input id="to-input" type="text" placeholder="To name" maxlength="28" />
+          <input id="from-input" type="text" placeholder="From name" maxlength="28" />
+          <button id="copy-link-btn" type="button">[ copy card link ]</button>
+          <button id="back-to-top-btn" type="button">[ ↑ back to top ]</button>
+        </div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="scene.js"></script>
+</body>
+</html>
