@@ -3,7 +3,7 @@
 An interactive, code-art Christmas card built with pure HTML5 Canvas, CSS, and vanilla JavaScript.
 
 ## Live Demo
-👉 https://github.com/mage-ayuxh11
+👉 [https://mage-ayuxh11.github.io/ascii-christmas-card/](https://mage-ayuxh11.github.io/ascii-christmas-card/)
 
 
 ## Features
